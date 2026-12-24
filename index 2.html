@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our First New Year ♡</title>
+<style> 
+:root{--pink:#e86b9b;--ink:#673451;--cream:#fff8ee}*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;color:var(--ink);background:linear-gradient(150deg,#ffe4ef,#f7d4ec);min-height:100dvh}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:30px;padding:13px 22px;background:#b82e6d;color:white;font-weight:bold;box-shadow:0 4px 12px #a6326940}button:focus-visible,input:focus-visible{outline:3px solid #4b3baf;outline-offset:3px}.secondary{background:#fff;color:#91395e;border:2px solid #b45b80}.scene{display:none;min-height:100dvh;padding:24px 18px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}.scene.active{display:flex}.card{width:min(100%,440px);background:#fffaf1ed;border-radius:24px;padding:28px 22px;box-shadow:0 15px 35px #9a537344;position:relative;z-index:1}.card p{line-height:1.6}h1{font-size:clamp(1.8rem,8vw,2.7rem);margin:12px 0}h2{font-size:1.6rem}#intro{background:#10091f;color:#fff}#flash{position:absolute;inset:0;background:#fff4c0;opacity:0;pointer-events:none;z-index:3}#flash.boom{animation:flashbang .85s ease-out forwards}@keyframes flashbang{0%{opacity:0}10%{opacity:1}35%{opacity:.8}100%{opacity:0}}#fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.intro-content{position:relative;z-index:1;text-shadow:0 2px 8px #0008}#count{font-size:5rem;font-weight:bold;min-height:1.2em}#intro h1{color:#ffe5a7}#intro button{margin-top:24px}.envelope{font-size:110px;display:block;filter:drop-shadow(0 10px 8px #a4477150);transition:transform .3s}.envelope:hover{transform:translateY(-8px)}.paper{background:#fff9e9;border:3px double #d7a7a0}.terms{text-align:left;padding-left:22px;line-height:1.6}.terms li{margin:8px 0}label{display:block;margin:18px 0 8px;font-weight:bold}input{width:100%;padding:13px;border:2px solid #d89bb3;border-radius:12px;background:#fff;color:#572843;font-size:1rem}.signature{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:2.2rem;min-height:56px;border-bottom:1px solid #b97890;margin:15px 0;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.hint{font-size:.85rem;opacity:.8}#sad{display:none;background:#ffe6ed;border-radius:18px;padding:15px;margin-top:15px}#sad.visible{display:block}.big-face{font-size:3rem}#final{background:radial-gradient(circle at top,#573166,#1c1235);color:#fff}#final .card{color:var(--ink)}#final .signature{color:#b52b6e}.art-slot{border:2px dashed #dca2b8;border-radius:15px;padding:15px;margin:12px 0;color:#965a77;font-size:.9rem}#skip{background:transparent;border:1px solid #fff8;box-shadow:none}.hidden{display:none!important}@media(prefers-reduced-motion:reduce){.envelope{transition:none}}
+</style>
+</head>
+<body>
+<section id="intro" class="scene active" aria-label="New Year fireworks"><canvas id="fireworks"></canvas> <div id="flash" aria-hidden="true"></div><div class="intro-content"><div id="count" aria-live="polite">5</div>
+    <h1 id="greeting" class="hidden">2027快乐 我的宝贝 ♡</h1>
+    <p id="introSub" class="hidden">这就是我替你今年 准备的第一个小惊喜哦~</p>
+    <button id="next" class="hidden">点我 (>w<)♡</button>
+    <br><button id="skip">Skip countdown</button></div>
+</section>
+<section id="letter" class="scene"><div class="card">
+    <h1>呃？这是什么</h1>
+    <h1>(｡· ⩊ ·｡) ? ♡</h1>
+    <span class="envelope" aria-hidden="true">💌</span>
+    <p>你有一条新消息！！</p>
+    <button id="open">拆开信封 ♡</button></div>
+</section>
+<section id="contract" class="scene"><div class="card paper">
+    <div class="art-slot"><img src="images/Contract.jpg" alt="Love Contract" style="max-width: 100%; height: auto;"></div>
+    <h2>恋人续约 2027 ♡</h2>
+    <p>阅读此合同，签署人（粉毛小狗）同意与备件人（金毛小狗）执行以下事项:</p>
+    <ol class="terms">
+        <li>爱人一位，身边那位。</li>
+        <li>无限供应抱抱！!(っ˶ ˘ ᵕ˘)ˆᵕ ˆ˶ς）</li>
+        <li>一起努力制造我们 “金色/粉色记忆球”（˶˘ ³˘(ˊᗜˋ*)!♡</li>
+        <li>无条件选择对方，一起成长，一起越来越好！</li>
+        <li>好好沟通，用对方都舒服的方式爱对方♡</li>
+    </ol>
+    <p><strong>生效时限:</strong> 永久生效♡</p>
+    <label for="name">与我签订契约吧！！ꉂ(˵> ᗜ <˵)</label>
+    <input id="name" type="text" maxlength="40" placeholder="试试英文名-3- ♡" autocomplete="off">
+    <div id="signature" class="signature" aria-live="polite">♡</div>
+    <div class="actions"><button id="sign">果断确认！</button>
+        <button id="decline" class="secondary">我要想想...</button></div>
+        <div id="sad" role="status"><div class="big-face">🥺</div>
+        <p>Are you sureeee? QwQ</p>
+        <p>不续约吗？ 真的不要了吗？？ （呜呜呜</p>
+        <div class="actions">
+            <button id="retry"> 怎么可能不要！！♡</button>
+            <button id="respect" class="secondary">不要了~我要别的长发男！</button></div>
+        </div>
+        <p class="hint">没有备份文件，请截图保存^3^</p></div></section>
+<section id="final" class="scene">
+    <canvas id="finalFireworks" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <div class="card">
+        <h1>续约成功！！</h1>
+        <h1>ヾ(๑╹◡╹)ﾉ🔪♡</h1>
+        <p>记住哦宝贝~ 你只能是我的！！眼里也只可以有我！！</p>
+        <p>签署人已绑定为粉毛小狗！！</p>
+        <div id="finalName" class="signature"></div>
+        <p>新年快乐哟!我的宝贝 💗</p>
+        <p>要像我们在一起的第一天一样 一直幸福下去哦！</p>
+        <p>ღ´͈ ᵕ `͈ )♡⃛(´͈ ᵕ `͈ ღ</p>
+        <div class="art-slot"><img src="images/firstdate.jpg" alt="celebrate" style="max-width: 100%; height: auto;"></div>
+        <button id="again">不够吗？( ͡• _•) 要不再来一次？♡</button>
+    </div></section>
+<section id="nogoodbye" class="scene"><div class="card">
+    <div class="big-face">💗</div>
+    <h1>什么叫你不选择我??? 宝~~贝~~~</h1>
+    <p>你要不要看看你的旁边呀?(♡´▽`♡)🔪🩸</p>
+    <button id="back">你还可以反悔哦~ 要不再试试多一次？</button></div></section>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const scenes=['intro','letter','contract','final','nogoodbye'];let countdownTimer=null,fireworksTimer=null,raf=null,particles=[],canvas=null,ctx=null,burstTimeouts=[];
+function show(id){scenes.forEach(s=>$(s).classList.toggle('active',s===id));if(id==='final')startFireworks('finalFireworks');else stopFireworks();window.scrollTo(0,0)}
+function stopFireworks(){if(fireworksTimer)clearInterval(fireworksTimer);if(raf)cancelAnimationFrame(raf);fireworksTimer=null;raf=null;particles=[];burstTimeouts.forEach(clearTimeout);burstTimeouts=[]}
+function startFireworks(id){
+ stopFireworks();canvas=$(id);ctx=canvas.getContext('2d');if(!ctx)return;
+ const rect=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(rect.width));canvas.height=Math.max(1,Math.round(rect.height));
+ const intro=id==='fireworks';
+ function burst(x,y,color,count=65,power=4,shape='spark'){
+  for(let i=0;i<count;i++){
+   const a=Math.random()*Math.PI*2,s=(.4+Math.random()*.6)*power;
+   particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:90,max:90,color,shape,size:shape==='heart'?3.5:2.5});
+  }
+ }
+ function heartBurst(x,y){
+  // Particles form a heart outline, then gently drift outward.
+  for(let i=0;i<95;i++){
+   const t=i/95*Math.PI*2;
+   const hx=16*Math.pow(Math.sin(t),3);
+   const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+   const scale=Math.min(canvas.width/45,4.2);
+   const tx=hx*scale,ty=hy*scale;
+   particles.push({x,y,vx:tx/38,vy:ty/38,life:105,max:105,color:i%3?'#ff70b8':'#ffd0e6',shape:'heart',size:3});
+  }
+ }
+ function frame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vx*=.995;p.vy*=.995;p.life--;
+   ctx.globalAlpha=Math.min(1,p.life/35);ctx.fillStyle=p.color;
+   if(p.shape==='heart'){
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.size/8,p.size/8);
+    ctx.beginPath();ctx.moveTo(0,5);ctx.bezierCurveTo(-16,-5,-8,-13,0,-5);ctx.bezierCurveTo(8,-13,16,-5,0,5);ctx.fill();ctx.restore();
+   }else{ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()}
+  }
+  ctx.globalAlpha=1;raf=requestAnimationFrame(frame);
+ }
+ frame();
+ if(intro){
+  // One giant gold explosion, followed by two smaller pink heart fireworks.
+  burst(canvas.width*.5,canvas.height*.38,'#ffd15a',190,Math.min(canvas.width/65,7.5));
+  burstTimeouts.push(setTimeout(()=>heartBurst(canvas.width*.25,canvas.height*.30),650));
+  burstTimeouts.push(setTimeout(()=>heartBurst(canvas.width*.76,canvas.height*.43),1150));
+  fireworksTimer=setInterval(()=>{
+    burst(Math.random()*canvas.width,canvas.height*(.15+Math.random()*.45),'#ffd981',65,3.4);
+    heartBurst(canvas.width*(.2+Math.random()*.6),canvas.height*(.2+Math.random()*.35));
+    },2800);
+ }
+ else{
+    burst(canvas.width*.5,canvas.height*.3,'#ffd15a',130,5);
+    fireworksTimer=setInterval(()=>heartBurst(canvas.width*(.2+Math.random()*.6),canvas.height*(.15+Math.random()*.4)),1500);
+ }
+}
+function begin(){show('intro');$('count').classList.remove('hidden');$('greeting').classList.add('hidden');$('introSub').classList.add('hidden');$('next').classList.add('hidden');$('skip').classList.remove('hidden');let n=5;$('count').textContent=n;clearInterval(countdownTimer);countdownTimer=setInterval(()=>{n--;if(n>0){$('count').textContent=n}else{finishCountdown()}},1000)}
+function finishCountdown(){clearInterval(countdownTimer);countdownTimer=null;$('count').classList.add('hidden');$('greeting').classList.remove('hidden');$('introSub').classList.remove('hidden');$('next').classList.remove('hidden');$('skip').classList.add('hidden');if($('intro').classList.contains('active')){const flash=$('flash');flash.classList.remove('boom');void flash.offsetWidth;flash.classList.add('boom');startFireworks('fireworks')}}
+$('skip').addEventListener('click',finishCountdown);$('next').addEventListener('click',()=>show('letter'));$('open').addEventListener('click',()=>show('contract'));$('name').addEventListener('input',()=>{$('signature').textContent=$('name').value.trim()||'♡'});$('decline').addEventListener('click',()=>{$('sad').classList.add('visible');$('sad').scrollIntoView({behavior:'smooth',block:'nearest'})});$('retry').addEventListener('click',()=>{$('sad').classList.remove('visible');$('name').focus()});$('respect').addEventListener('click',()=>show('nogoodbye'));$('back').addEventListener('click',()=>show('contract'));$('sign').addEventListener('click',()=>{const name=$('name').value.trim();if(!name){$('name').focus();$('name').setCustomValidity('Please type your name first ♡');$('name').reportValidity();$('name').setCustomValidity('');return}$('finalName').textContent=name;show('final')});$('again').addEventListener('click',begin);document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFireworks()}else if($('intro').classList.contains('active')&&countdownTimer===null&&$('count').classList.contains('hidden'))startFireworks('fireworks');else if($('final').classList.contains('active'))startFireworks('finalFireworks')});begin();
+})();
+</script>
+</body>
+</html>
